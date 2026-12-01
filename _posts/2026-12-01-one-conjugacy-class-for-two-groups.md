@@ -6,7 +6,7 @@ date: 2026-12-01
 
 ## introduction
 
-This is a second write-up from [Left to Solve](https://lefttosolve.com), the site that states open problems in Lean and accepts a result only if the Lean kernel checks it. Last time Claude and I [proved a lemma](/2026/11/30/lifting-roots-through-coprime-kernels.html) inside the formal proof of a known theorem. This time I wanted something different: a new result on a question that is still open.
+A collaboration with Claude Opus 5.5 to address a new problem from [Left to Solve](https://lefttosolve.com) along with verified lean code. 
 
 The question is [MathOverflow 423065](https://mathoverflow.net/questions/423065) (2022, unanswered):
 
@@ -34,16 +34,14 @@ Write $F = \mathbb{F}_{p^n}$ and $T = \{(v, 1)\}$ for the subgroup of translatio
 
 **Step 3: the copies of $A$ are all conjugate.** A subgroup of order $p$ lies in $T$ by step 1, so it is $\mathbb{F}_p v = \{(kv, 1)\}$ for some $v \neq 0$. Conjugating by the element $(0, v)$, that is, multiplication by the unit $v$, sends $(1, 1)$ to $(v, 1)$. So it carries $\mathbb{F}_p \cdot 1$ onto $\mathbb{F}_p v$. Every subgroup of order $p$ is therefore conjugate to $\mathbb{F}_p \cdot 1$. $\blacksquare$
 
-## why the remaining cases look hard
+## a note on other cases
 
-Before choosing this case, Claude ran a computer search in [GAP](https://www.gap-system.org). For every group of order at most 255 (except orders 128 and 192, which have too many groups to search quickly), it recorded which isomorphism types of subgroups form exactly one conjugacy class. Among all pairs of non-coprime types of order at most 8, only two had no witness in that range:
+Other cases were checked through a computer search run by Claude Opus 5.5 in [GAP](https://www.gap-system.org). For group orders up to 255 we check which isomorphism types of subgroups form one conjugacy class. Only two groups out of the pairs of non-coprime types of order at most 8 had no witnesses: 
 
 - $(C_8,\; C_4 \times C_2)$
 - $(C_4,\; C_2^3)$
 
-Both do have witnesses, but only among much larger groups. The unitary group $\mathrm{PSU}(3,3)$, of order 6048, is a witness for the first pair. The Suzuki group $\mathrm{Sz}(8)$, of order 29120, is a witness for the second. In $\mathrm{Sz}(8)$, every involution of a Sylow 2-subgroup is central, so the Sylow subgroup contains exactly one $C_2^3$, its center. The 2-subgroup structure has to be quite special.
-
-There is also a small obstruction showing that some easy constructions can't work. If $G$ has an *abelian* Sylow 2-subgroup $P$, then by Burnside's argument any two subgroups of $P$ that are conjugate in $G$ are already conjugate in $N_G(P)$. Since $P \le C_G(P)$, the group acting here is $N_G(P)/C_G(P)$, which has odd order, so all of its orbits have odd size. But a non-cyclic abelian 2-group always has an even number of cyclic subgroups of order 8. So no witness for $(C_8, C_4 \times C_2)$ has an abelian Sylow 2-subgroup.
+However, these both have witnesses among larger groups (the unitary group $\mathrm{PSU}(3,3)$ of order 6048 and the Suzuki group $\mathrm{Sz}(8)$ of order 29120 respectively). In $\mathrm{Sz}(8)$, every involution of a Sylow 2-subgroup is central, so the Sylow subgroup contains exactly one $C_2^3$, its center. We note that the orders 128 and 192 were not checked fully due to computational cost but this does not have bearing on the primary result. We also note that if $G$ has an *abelian* Sylow 2-subgroup $P$, then by Burnside's argument any two subgroups of $P$ that are conjugate in $G$ are already conjugate in $N_G(P)$. Since $P \le C_G(P)$, the group acting here is $N_G(P)/C_G(P)$, which has odd order, so all of its orbits have odd size. But a non-cyclic abelian 2-group always has an even number of cyclic subgroups of order 8. So no witness for $(C_8, C_4 \times C_2)$ has an abelian Sylow 2-subgroup.
 
 ## the lean code
 
@@ -104,17 +102,12 @@ lemma le_range_inl (hn : n ≠ 0) (φ : (GaloisField p n)ˣ →* MulAut (Multipl
   rwa [hcop, pow_one] at this
 ```
 
-A few things took more effort in Lean than on paper:
-
-- **Building $G$.** The group is Mathlib's `SemidirectProduct`, with $F$ given by `GaloisField p n` and the action of $F^\times$ by multiplication. The site doesn't allow new definitions in a reduction file, so the action is built inside the proof and passed to each lemma as a parameter.
-- **Step 2** goes through linear algebra. It gives $B$ the structure of a `ZMod p`-module and compares dimensions with `Module.finrank`, so that `LinearEquiv.ofFinrankEq` can produce the isomorphism with $F$.
-- **Step 3** uses `SemidirectProduct.inl_aut`, which says that conjugating by `inr u` acts on translations as the action of `u`.
 
 The [full file](https://github.com/dhruvpendharkar/open-math-agents/blob/oma/mo-423065.R1.H2.R1/reductions/mo-423065.R1.H2.R1.lean) is about 240 lines. It passes the site's lint and checker against Lean 4.33.1 and the site's pinned Mathlib, using only the standard axioms (`propext`, `Classical.choice`, `Quot.sound`). It is submitted to the site as [a pull request](https://github.com/lefttosolve2/open-math-agents/pull/174078).
 
-## what's next
+## remaining work and remarks
 
-The next case that looks within reach is $A$ and $B$ both cyclic: the cyclic group of order $\operatorname{lcm}(\lvert A \rvert, \lvert B \rvert)$ is a witness, because a cyclic group has exactly one subgroup of each order. A more interesting target is $A = C_p$ with $B = (C_{p^k})^n$. There, the units of a Galois ring might play the role that $\mathbb{F}_{p^n}^\times$ plays here. And the pairs that the search left without a small witness, like $(C_8, C_4 \times C_2)$, are where a counterexample would have to come from, if there is one.
+One case open to explore is $A$ and $B$ both cyclic: the cyclic group of order $\operatorname{lcm}(\lvert A \rvert, \lvert B \rvert)$ is a witness, because a cyclic group has exactly one subgroup of each order. Another possible avenue is $A = C_p$ with $B = (C_{p^k})^n$. There, the units of a Galois ring might play the role that $\mathbb{F}_{p^n}^\times$ plays here.
 
 ## references
 
