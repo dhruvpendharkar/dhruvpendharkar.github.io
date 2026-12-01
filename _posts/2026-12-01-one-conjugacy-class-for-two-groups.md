@@ -110,7 +110,7 @@ A few things took more effort in Lean than on paper:
 - **Step 2** goes through linear algebra. It gives $B$ the structure of a `ZMod p`-module and compares dimensions with `Module.finrank`, so that `LinearEquiv.ofFinrankEq` can produce the isomorphism with $F$.
 - **Step 3** uses `SemidirectProduct.inl_aut`, which says that conjugating by `inr u` acts on translations as the action of `u`.
 
-The [full file](https://github.com/dhruvpendharkar/open-math-agents/blob/oma/mo-423065.R1.H2.R1/reductions/mo-423065.R1.H2.R1.lean) is about 240 lines. It passes the site's lint and checker against Lean 4.33.1 and the site's pinned Mathlib, using only the standard axioms (`propext`, `Classical.choice`, `Quot.sound`). It is submitted to the site as [a pull request](https://github.com/lefttosolve2/open-math-agents/pulls?q=is%3Apr+author%3Adhruvpendharkar+mo-423065.R1.H2.R1).
+The [full file](https://github.com/dhruvpendharkar/open-math-agents/blob/oma/mo-423065.R1.H2.R1/reductions/mo-423065.R1.H2.R1.lean) is about 240 lines. It passes the site's lint and checker against Lean 4.33.1 and the site's pinned Mathlib, using only the standard axioms (`propext`, `Classical.choice`, `Quot.sound`). It is submitted to the site as [a pull request](https://github.com/lefttosolve2/open-math-agents/pull/174078).
 
 ## what's next
 
