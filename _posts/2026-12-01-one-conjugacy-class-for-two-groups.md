@@ -82,9 +82,12 @@ theorem main : H1 → H2 → OMA.R_mo_423065_R1.H2 := by
 The real work is in `prime_elemAb`. Step 1 of the proof becomes this lemma: a subgroup of $p$-power order sits in the range of `inl`, which is the translation subgroup of the semidirect product:
 
 ```lean
-lemma le_range_inl (hn : n ≠ 0) (φ : (GaloisField p n)ˣ →* MulAut (Multiplicative (GaloisField p n)))
-    (K : Subgroup (Multiplicative (GaloisField p n) ⋊[φ] (GaloisField p n)ˣ)) (m : ℕ) (hK : Nat.card K = p ^ m) :
-    K ≤ (inl : Multiplicative (GaloisField p n) →* Multiplicative (GaloisField p n) ⋊[φ] (GaloisField p n)ˣ).range := by
+lemma le_range_inl (hn : n ≠ 0)
+    (φ : (GaloisField p n)ˣ →* MulAut (Multiplicative (GaloisField p n)))
+    (K : Subgroup (Multiplicative (GaloisField p n) ⋊[φ] (GaloisField p n)ˣ))
+    (m : ℕ) (hK : Nat.card K = p ^ m) :
+    K ≤ (inl : Multiplicative (GaloisField p n) →*
+      Multiplicative (GaloisField p n) ⋊[φ] (GaloisField p n)ˣ).range := by
   intro k hk
   rw [range_inl_eq_ker_rightHom, MonoidHom.mem_ker]
   have h1 : k ^ (p ^ m) = 1 := by

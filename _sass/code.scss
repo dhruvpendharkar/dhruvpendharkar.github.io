@@ -1,0 +1,82 @@
+/*
+ * Code blocks and inline code (Rouge, used by GitHub Pages, emits the token classes below).
+ * Written as plain CSS so it reads the same without Sass.
+ */
+
+$code-bg: #f7f7f5;
+$code-border: #e4e4e0;
+$code-text: #24292f;
+$code-font: "SFMono-Regular", Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace;
+
+/* Block code: a light panel that scrolls sideways instead of overflowing the column. */
+.content div.highlighter-rouge,
+.content figure.highlight {
+    margin: 1.2em 0 1.4em 0;
+}
+.content pre {
+    background: $code-bg;
+    border: 1px solid $code-border;
+    border-radius: 6px;
+    padding: 14px 16px;
+    margin: 0;
+    overflow-x: auto;
+    font-family: $code-font;
+    font-size: 13px;
+    line-height: 1.5;
+    color: $code-text;
+    tab-size: 2;
+}
+.content pre code {
+    font-family: inherit;
+    font-size: inherit;
+    background: none;
+    border: none;
+    padding: 0;
+    white-space: pre;
+}
+
+/* On wide screens, let code panels extend past the 700px text column (centred, up to 880px),
+   so long Lean lines fit without scrolling. Narrow screens keep the column width and scroll. */
+@media (min-width: 940px) {
+    .content div.highlighter-rouge {
+        width: 880px;
+        position: relative;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
+/* Inline code. */
+.content code {
+    font-family: $code-font;
+    font-size: 0.88em;
+    background: #f1f1ee;
+    border: 1px solid #e8e8e4;
+    border-radius: 3px;
+    padding: 0.05em 0.3em;
+}
+
+/* Syntax colours (light, GitHub-like). */
+.highlight .c, .highlight .c1, .highlight .cd, .highlight .cm, .highlight .cs {
+    color: #6e7781;
+    font-style: italic;
+}
+.highlight .k, .highlight .kd, .highlight .kn, .highlight .kr, .highlight .kc {
+    color: #cf222e;
+    font-weight: 600;
+}
+.highlight .kt, .highlight .nc, .highlight .nb { color: #8250df; }
+.highlight .nf { color: #6639ba; }
+.highlight .m, .highlight .mi, .highlight .mf, .highlight .mh { color: #0550ae; }
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sc { color: #0a3069; }
+.highlight .o, .highlight .ow { color: #953800; }
+.highlight .p { color: $code-text; }
+.highlight .n, .highlight .nv { color: $code-text; }
+
+/* Rouge's Lean lexer predates Lean 4 and marks some ordinary symbols ({, }, ^, ·) as errors:
+   show them as plain text instead of the usual red box. */
+.highlight .err {
+    color: $code-text;
+    background: none;
+    border: none;
+}
