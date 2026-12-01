@@ -6,13 +6,7 @@ date: 2026-11-30
 
 ## introduction
 
-[Left to Solve](https://lefttosolve.com) is a site that lists tens of thousands of open and known math problems, each stated in Lean, and accepts a solution only if the Lean kernel checks it. Big problems get split into smaller "steps": someone proves that the problem follows from a few hypotheses, and each hypothesis becomes its own problem. This post is about one of those steps, a small lemma in finite group theory, which I proved and formalized with Claude (Anthropic's model) working as an agent. It's an elementary result, but writing it out properly was a good exercise in how a textbook argument turns into a machine-checked one.
-
-## where it comes from
-
-The parent problem is a classical question going back to Frobenius. He proved that in a finite group $G$, the number of solutions of $x^n = 1$ is a multiple of $\gcd(n, \lvert G \rvert)$. He then conjectured that when $n$ divides $\lvert G \rvert$ and there are *exactly* $n$ solutions, those solutions form a subgroup. The conjecture is true, but its proof (Iiyori and Yamaki, 1991)<sup>1</sup> relies on the classification of finite simple groups, so the full statement is far out of reach for a Lean formalization today.
-
-What the site's contributors did instead is break the problem down: a chain of reductions handles abelian groups, proper subgroups and normal quotients, leaving the hard simple-group core isolated. One of those reductions (`R1.H2.R2`) needs a "coprime lifting" lemma as its first hypothesis. That lemma is what's proved here.
+[Left to Solve](https://lefttosolve.com) is a site that lists tens of thousands of open and known math problems, each stated in Lean, and accepts a solution only if the Lean kernel checks it. Claude and I took on an open lemma needing to be proved in the formalizable proof of Frobenius' conjecture. The conjecture is true, but its proof (Iiyori and Yamaki, 1991)<sup>1</sup> relies on the classification of finite simple groups, so the full statement is far out of reach for a Lean formalization today. The specific reduction of the proof in need of being addressed is (`R1.H2.R2`).
 
 ## the statement
 
@@ -123,9 +117,9 @@ theorem OMA.solution : OMA.R_opg_subgroup_formed_by_elements_of_order_dividing_n
 
 The proof checks against Lean 4.33.1 and the site's pinned Mathlib, using only the standard axioms (`propext`, `Classical.choice`, `Quot.sound`). It passes the site's own checker, and submitting it to the site as a pull request is the next step.
 
-## a note on the first attempt
+## a closing remark
 
-Before this, I spent some time on [Kourovka problem 20.51](https://lefttosolve.com/p/Kourovka.20.51.kourovka_20_51): is every odd number $t > 3$ the number of conjugacy classes of some non-abelian group of odd order? Other contributors had already reduced it to prime $t$, and the remaining piece turns into Goldbach-flavored number theory. I tried a route through class numbers of 3-groups instead, which stalled. I wrote up the data and the obstacles as a note on the problem page so the next person doesn't repeat it. Picking a step that was small and concrete turned out to be the better way in.
+We've achieved language models capable of research mathematics, and this is a terrifying phenomenon to watch unfold in real time. It is also inspiring to consider how the bounds of scientific knowledge can be pushed. I relied on Claude Opus 5.5 extensively in this proof, and despite spending time to understand the steps more deeply after it was formalized, I am unsure if this type of discovery can coexist with deep human understanding.
 
 ## references
 
