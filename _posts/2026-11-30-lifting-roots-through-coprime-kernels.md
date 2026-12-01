@@ -121,7 +121,7 @@ theorem OMA.solution : OMA.R_opg_subgroup_formed_by_elements_of_order_dividing_n
     rw [Subgroup.card_map_of_injective P.subtype_injective, hH0card]
 ```
 
-The proof checks against Lean 4.33.1 and the site's pinned Mathlib, using only the standard axioms (`propext`, `Classical.choice`, `Quot.sound`). It's been submitted to the site as a pull request and is waiting for review.
+The proof checks against Lean 4.33.1 and the site's pinned Mathlib, using only the standard axioms (`propext`, `Classical.choice`, `Quot.sound`). It passes the site's own checker, and submitting it to the site as a pull request is the next step.
 
 ## a note on the first attempt
 
