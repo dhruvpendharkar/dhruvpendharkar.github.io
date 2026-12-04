@@ -6,7 +6,7 @@ layout: default
 
 <img class="profile-picture" src="IMG_0246.jpg">
 
-hi i'm dhruv, a fourth year undergraduate student at uc berkeley. i am a researcher in trevor darrell's group within berkeley artificial intelligence research lab (bair). my current work lies in post-training for computer use agents as well multi-agent red teaming. 
+hi i'm dhruv, a fourth year undergraduate student at uc berkeley. i research in trevor darrell's group within berkeley artificial intelligence research lab (bair) with Dr. Roei Herzig. my previous work has primarily focused on post-training for computer use agents and multi-agent autonomous red-teaming. 
 
 previously i have been fortunate to work on ml infra at amazon, recommendation systems at sephora, and ml for visual neuroscience as part of the active vision and neural computation lab at berkeley.
 
@@ -14,7 +14,7 @@ outside of machine learning i enjoy weightlifting, writing, djing, and basketbal
 
 ## Research Interests
 
-my interests tend to change over time but i am currently most excited about creating generalizable behaviors in language models through games and understanding model internals through causal methods.
+i am currently interested in the science of post-training and specifically understanding the factors across environment design, algorithms, and monitoring that lead to misaligned behaviors in agents.
 
 ## Contact Information
 
