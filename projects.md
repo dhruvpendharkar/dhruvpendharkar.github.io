@@ -5,7 +5,7 @@ title: Projects
 
 ## Projects
 
-**TracerX** Fast Triton kernels for stochastic trace estimation with XTrace and XNysTrace. [[code](https://github.com/dhruvpendharkar/TracerX)]
+**TracerX** - Fast Triton kernels for stochastic trace estimation with XTrace and XNysTrace. [[code](https://github.com/dhruvpendharkar/TracerX)]
 
 **DC-Bench** - Evaluating agentic memory frameworks based on decision-critical information. [[project page](https://dc-bench-memory.github.io/)]
 
